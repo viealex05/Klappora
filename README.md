@@ -4,7 +4,7 @@
 
 ![Home, games, cheats, files and the light theme](bilder/uebersicht-en.png)
 
-<p align="center"><a href="video/klappora-en.mp4"><img src="video/vorschau-en.jpg" width="720" alt="Watch the Klappora trailer"></a><br><a href="video/klappora-en.mp4">▶ Watch the trailer (32 seconds, with sound)</a></p>
+<p align="center"><img src="video/vorschau-en.webp" width="880" alt="Klappora trailer"><br><a href="video/klappora-en.mp4?raw=true">Full HD version with sound (9 MB)</a></p>
 
 Klappora replaces the ageing interface of the SuperCard DSONE**i** (and DSONE SDHC) with a fast, tidy system made for two screens. Use it with buttons or the stylus. The original system stays on the card and is always one button away.
 
