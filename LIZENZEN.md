@@ -19,9 +19,9 @@ Klappora is licensed under the **GPL-3.0-or-later**. Third-party components it c
 
 ## Cheat-Datenbank / cheat database
 
-`daten/usrcheat.dat.xz` ist eine eigenständige Beigabe: **DeadSkullzJr's NDS(i) Cheat Databases**, von DeadSkullzJr und den in der Datei genannten Autoren. Der Ausgabe 2021 liegt die [AGPL-3.0](lizenzen/AGPL-3.0.txt) bei, unter ihr wird auch diese Zusammenstellung weitergegeben. Quellen und Änderungen stehen in [daten/usrcheat.txt](daten/usrcheat.txt).
+`daten/usrcheat.dat.xz` ist eine eigenständige Beigabe: **DeadSkullzJr's NDS(i) Cheat Databases**, von DeadSkullzJr und den in der Datei genannten Autoren. Der Ausgabe 2021 liegt die [AGPL-3.0](lizenzen/AGPL-3.0.txt) bei, für die Ausgabe 2025 nennt [GameBrew](https://www.gamebrew.org/wiki/DeadSkullzJr_NDS_Cheat_Databases) dieselbe Lizenz. Unter ihr wird auch diese Zusammenstellung weitergegeben. Quellen und Änderungen stehen in [daten/usrcheat.txt](daten/usrcheat.txt).
 
-The cheat database is a separate work, bundled for convenience: **DeadSkullzJr's NDS(i) Cheat Databases** by DeadSkullzJr and the authors credited inside it. The 2021 edition ships with the [AGPL-3.0](lizenzen/AGPL-3.0.txt), and this compilation is passed on under the same licence. Sources and changes are listed in [daten/usrcheat.txt](daten/usrcheat.txt).
+The cheat database is a separate work, bundled for convenience: **DeadSkullzJr's NDS(i) Cheat Databases** by DeadSkullzJr and the authors credited inside it. The 2021 edition ships with the [AGPL-3.0](lizenzen/AGPL-3.0.txt), and [GameBrew](https://www.gamebrew.org/wiki/DeadSkullzJr_NDS_Cheat_Databases) lists the same licence for the 2025 edition. This compilation is passed on under the same licence. Sources and changes are listed in [daten/usrcheat.txt](daten/usrcheat.txt).
 
 ## Rechte / rights
 

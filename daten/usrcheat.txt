@@ -4,8 +4,10 @@ Cheat-Datenbank (usrcheat.dat)
 
 Quelle:  DeadSkullzJr's NDS(i) Cheat Databases, zusammen mit den dort genannten Autoren
          https://gbatemp.net/threads/deadskullzjrs-nds-i-cheat-databases.488711/
-         https://github.com/DeadSkullzJr/NDS-i-Cheat-Databases
-Lizenz:  GNU AGPL v3 (lizenzen/AGPL-3.0.txt), wie in der Ausgabe 2021 beigelegt. Ohne Gewähr.
+         (die frühere GitHub-Seite des Autors gibt es nicht mehr)
+Lizenz:  GNU AGPL v3 (lizenzen/AGPL-3.0.txt). Der Ausgabe 2021 liegt sie bei, für die
+         Ausgabe 2025-08-12 nennt GameBrew dieselbe Lizenz. Ohne Gewähr.
+         https://www.gamebrew.org/wiki/DeadSkullzJr_NDS_Cheat_Databases
 
 Zusammengesetzt aus:
 1. Ausgabe 2025-08-12 in der Fassung von ProjectNinMas, die bei Pokémon (4. und 5.
