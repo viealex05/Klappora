@@ -22,7 +22,7 @@ The name combines the German *klappen*, to fold, with *aurora*.
 - **Five languages:** English, German, French, Spanish, Italian
 - **Also:** in-menu game guides, PIN lock, power saving, launching other homebrew
 
-> **Status:** version 1.2.0, then still named LumenOS, runs on a real DS Lite with a DSONEi. 1.3.0 mainly brings the new name and has only been tested in an emulator so far. Cards other than the DSONEi and DSONE SDHC are not supported.
+> **Status:** I have tested version 1.3.0 on a real DS Lite with a DSONEi, and everything works flawlessly. Cards other than the DSONEi and DSONE SDHC are not supported.
 
 ## Installation
 

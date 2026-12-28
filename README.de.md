@@ -20,7 +20,7 @@ Klappora ersetzt die alte Oberfläche der SuperCard DSONE**i** (und DSONE SDHC) 
 - **Fünf Sprachen:** Deutsch, Englisch, Französisch, Spanisch, Italienisch
 - **Dazu:** Anleitungen beim Spiel, PIN-Sperre, Stromsparen, Start anderer Programme
 
-> **Stand:** Version 1.2.0, damals noch unter dem Namen LumenOS, läuft auf einem echten DS Lite mit DSONEi. 1.3.0 bringt vor allem den neuen Namen und ist bisher nur im Emulator geprüft. Andere Karten als DSONEi und DSONE SDHC werden nicht unterstützt.
+> **Stand:** Ich habe Version 1.3.0 auf einem echten DS Lite mit DSONEi getestet, alles funktioniert einwandfrei. Andere Karten als DSONEi und DSONE SDHC werden nicht unterstützt.
 
 ## Installation
 
