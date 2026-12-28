@@ -1,0 +1,56 @@
+KLAPPORA IN KÜRZE
+
+L und R wechseln zwischen den fünf Seiten. Alles lässt sich auch mit dem Stift bedienen: Antippen wählt aus, noch einmal antippen öffnet, ziehen blättert, länger halten zeigt weitere Aktionen.
+
+A   Öffnen oder starten
+B   Zurück
+X   Weitere Aktionen
+Y   Favorit (Spiele) oder markieren (Dateien)
+
+BEIM EINSCHALTEN
+
+START halten: direkt ins zuletzt gespielte Spiel
+B halten: das Original-System starten
+
+START
+
+Oben steht das zuletzt gestartete Spiel, darunter Favoriten und Verlauf. START setzt sofort fort.
+
+SPIELE
+
+Klappora durchsucht die ganze Karte. Ordner, die mit einem Unterstrich beginnen, bleiben außen vor. SELECT öffnet die Suche, START wechselt den Filter.
+
+Mit X öffnest du das Menü zum Spiel: Speicherplatz 0 bis 3, Cheats, Anleitung, Sicherungen, Sprache und Speichergröße.
+
+IM SPIEL
+
+Startet ein Spiel mit nds-bootstrap, öffnet die Tastenkombination L + Runter + Select dessen Menü. Unter Optionen kannst du sie ändern. Mit dem Original-System gelten dessen Tasten.
+
+DATEIEN
+
+Y markiert, X zeigt Kopieren, Ausschneiden, Einfügen, Umbenennen und Löschen. Gelöschtes liegt im Papierkorb unter Extras und belegt so lange Platz, bis du ihn leerst.
+
+WLAN-ÜBERTRAGUNG
+
+Unter Extras. Netz wählen, dann den Code auf dem oberen Bildschirm mit dem Handy scannen oder die Adresse am Computer öffnen. Dateien gehen in beide Richtungen.
+
+Der DS Lite kann kein WPA. Er braucht ein Netz ohne Passwort oder mit WEP, auf 2,4 GHz, zum Beispiel einen Android-Hotspot mit der Sicherheit "Keine". Der Hotspot eines iPhones geht nicht. Schalte das offene Netz danach wieder aus.
+
+CHEATS
+
+Spiel wählen, X, dann Cheats. X sucht, A schaltet um, Y schaltet alle aus. Cheats wirken nur mit nds-bootstrap, das höchstens 7 KB auf einmal nimmt. Sichere vorher den Spielstand.
+Quelle und Lizenz: /_klappora/cheats.txt
+
+EIGENE INHALTE
+
+Cheats: /_klappora/usrcheat.dat (austauschbar)
+Cover: /_klappora/cover/ABCD.bmp (Spielcode oder Dateiname)
+Hintergrund: beliebiges BMP unter Dateien, dann X
+Anleitung: Spiel.txt neben Spiel.nds
+Programme für Dateiendungen: /_klappora/programme.ini
+
+SPIELSTÄNDE
+
+Sie liegen neben dem Spiel: Spiel.sav für Platz 0, Spiel.sav1 bis Spiel.sav3 für die anderen. Sicherungen liegen in /_klappora/sicherungen.
+
+Schalte erst aus, wenn das Spiel fertig gespeichert hat.

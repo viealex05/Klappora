@@ -1,0 +1,20 @@
+Cheat-Datenbank (usrcheat.dat)
+==============================
+761.663 Cheats für 4.305 Spielfassungen (3.694 Spielcodes), Format "R4 CheatCode".
+
+Quelle:  DeadSkullzJr's NDS(i) Cheat Databases, zusammen mit den dort genannten Autoren
+         https://gbatemp.net/threads/deadskullzjrs-nds-i-cheat-databases.488711/
+         https://github.com/DeadSkullzJr/NDS-i-Cheat-Databases
+Lizenz:  GNU AGPL v3 (lizenzen/AGPL-3.0.txt), wie in der Ausgabe 2021 beigelegt. Ohne Gewähr.
+
+Zusammengesetzt aus:
+1. Ausgabe 2025-08-12 in der Fassung von ProjectNinMas, die bei Pokémon (4. und 5.
+   Generation) Ordner umstellt und einzelne Cheats ergänzt
+   https://github.com/ProjectNinMas/PokemonUsrCheat (Commit 67f9081e)
+2. 45 Spielfassungen, die nur in der Ausgabe 2021-12-25 stehen
+   https://github.com/szTheory/NDS-Cheat-Databases (Commit 0173af14)
+
+Änderungen: 737 Codes zum Umgehen von Kopierschutz entfernt, 12 voreingeschaltete Cheats ausgeschaltet, 18 Texte
+mit kaputten Zeichen bereinigt. Erzeugt mit tools/cheatdb.py aus dem Klappora-Quelltext.
+
+Neuere Ausgaben lassen sich einfach als /_klappora/usrcheat.dat darüberkopieren.

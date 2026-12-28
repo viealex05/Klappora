@@ -1,0 +1,56 @@
+KLAPPORA IN BRIEF
+
+L and R switch between the five pages. Everything also works with the stylus: tap to select, tap again to open, drag to scroll, hold for more actions.
+
+A   Open or start
+B   Back
+X   More actions
+Y   Favourite (Games) or mark (Files)
+
+AT POWER-ON
+
+Hold START: straight into the last game
+Hold B: start the original system
+
+HOME
+
+The game you started last is at the top, with favourites and recent games below. START continues at once.
+
+GAMES
+
+Klappora searches the whole card. Folders starting with an underscore are skipped. SELECT opens the search, START changes the filter.
+
+Press X for the game's own menu: save slots 0 to 3, cheats, guide, backups, language and save size.
+
+IN A GAME
+
+If a game runs with nds-bootstrap, L + Down + Select opens its menu. You can change the buttons under Settings. With the original system, its own buttons apply.
+
+FILES
+
+Y marks, X offers copy, cut, paste, rename and delete. Deleted items go to the trash under Extras and take up space until you empty it.
+
+WI-FI TRANSFER
+
+Under Extras. Choose a network, then scan the code on the top screen with your phone, or open the address on a computer. Files go both ways.
+
+The DS Lite does not support WPA. It needs a network without a password or with WEP, at 2.4 GHz, for example an Android hotspot with security set to "None". An iPhone hotspot does not work. Turn the open network off again afterwards.
+
+CHEATS
+
+Pick a game, X, then Cheats. X searches, A toggles, Y turns all off. Cheats only work with nds-bootstrap, which takes 7 KB at most. Back up your save first.
+Source and licence: /_klappora/cheats.txt
+
+YOUR OWN CONTENT
+
+Cheats: /_klappora/usrcheat.dat (replaceable)
+Covers: /_klappora/cover/ABCD.bmp (game code or file name)
+Wallpaper: any BMP under Files, then X
+Guide: Game.txt next to Game.nds
+Programs for file types: /_klappora/programme.ini
+
+SAVES
+
+They sit next to the game: Game.sav for slot 0, Game.sav1 to Game.sav3 for the others. Backups are in /_klappora/sicherungen.
+
+Only power off once the game has finished saving.

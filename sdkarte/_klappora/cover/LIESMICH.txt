@@ -1,0 +1,1 @@
+Cover als BMP, z.B. ABCD.bmp (Spielcode) oder Dateiname.bmp.

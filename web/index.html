@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klappora</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2326d6ba'/%3E%3Cstop offset='.5' stop-color='%233e78fa'/%3E%3Cstop offset='1' stop-color='%239e42e8'/%3E%3C/linearGradient%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9.5 8.3v15.4M22.6 8.3L14.8 16l7.8 7.7' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.6' cy='16' r='1.7' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--g:#0f1117;--k:#1b1f2a;--l:#2c3242;--t:#f2f4f8;--m:#9aa3b5;--a:#5b9dff;--aa:#06101f;--w:#ff7a6b;--ok:#4cc27a}
+@media(prefers-color-scheme:light){:root{--g:#eef1f8;--k:#fff;--l:#d5dbe8;--t:#171a22;--m:#5a6378;--a:#2b6be0;--aa:#fff;--w:#c43325;--ok:#1d8a49}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--t);font:16px/1.45 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;margin:0}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+#frei{color:var(--m);font-size:14px}
+button,input{font:inherit;color:inherit}
+button{background:var(--k);border:1px solid var(--l);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--a)}
+button.haupt{background:var(--a);border-color:var(--a);color:var(--aa);font-weight:600}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#ablage{border:2px dashed var(--l);border-radius:14px;padding:24px 16px;text-align:center;margin-bottom:16px}
+#ablage.ziel{border-color:var(--a);background:var(--k)}
+#ablage p{margin:10px 0 0;color:var(--m);font-size:14px}
+#weg{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 8px}
+#weg button{background:none;border:0;padding:6px 8px;color:var(--a)}
+#weg span{color:var(--m)}
+#weg #neu{margin-left:auto}
+ul{list-style:none;margin:0;padding:0}
+#liste{background:var(--k);border-radius:14px;overflow:hidden}
+#liste li{display:flex;align-items:center;border-top:1px solid var(--l)}
+#liste li:first-child{border-top:0}
+#liste .name{flex:1;min-width:0;text-align:left;background:none;border:0;border-radius:0;padding:12px 14px;overflow-wrap:anywhere}
+#liste .name small{display:block;color:var(--m)}
+#liste .ordner{font-weight:600}
+#liste .mehr{border:0;background:none;color:var(--m);padding:10px 12px;font-size:14px}
+#liste .mehr:hover{color:var(--t)}
+#liste .loesch:hover{color:var(--w)}
+#leer{padding:24px;text-align:center;color:var(--m)}
+#auftraege li{background:var(--k);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+#auftraege .z{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#auftraege .z b{font-weight:600;overflow-wrap:anywhere;min-width:0}
+#auftraege .z button{min-height:32px;padding:4px 10px;font-size:14px;flex:none}
+#auftraege small{color:var(--m)}
+#auftraege .f small{color:var(--w)}
+#auftraege .ok small{color:var(--ok)}
+progress{width:100%;height:8px;margin:8px 0 2px;accent-color:var(--a)}
+#anmelden{max-width:340px;margin:12vh auto;text-align:center}
+#anmelden input{width:100%;text-align:center;font-size:28px;letter-spacing:.2em;padding:12px;margin:16px 0;background:var(--k);border:1px solid var(--l);border-radius:12px}
+#anmelden button{width:100%}
+#hinweis{color:var(--w);min-height:24px;margin:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<form id="anmelden" hidden>
+<h1>Klappora</h1>
+<label for="code" data-t="code"></label>
+<input id="code" inputmode="numeric" autocomplete="off" maxlength="7">
+<button class="haupt" data-t="weiter"></button>
+<p id="codefehler" role="alert"></p>
+</form>
+<div id="seite" hidden>
+<header><h1>Klappora</h1><span id="frei"></span></header>
+<div id="ablage">
+<button class="haupt" id="waehlen" data-t="waehlen"></button>
+<input type="file" id="dateien" multiple hidden>
+<p data-t="ablegen"></p>
+</div>
+<ul id="auftraege" aria-live="polite"></ul>
+<p id="hinweis" role="alert"></p>
+<nav id="weg"></nav>
+<ul id="liste"></ul>
+</div>
+</main>
+<script>
+"use strict";
+const T={
+de:{code:"Gib den Code ein, der oben auf dem DS steht.",weiter:"Weiter",codeFalsch:"Der Code stimmt nicht.",waehlen:"Dateien auswählen",ablegen:"oder hierher ziehen. Sie landen im geöffneten Ordner.",karte:"Speicherkarte",neu:"Neuer Ordner",leer:"Dieser Ordner ist leer.",laden:"Lädt …",frei:"frei",name:"Umbenennen",loeschen:"Löschen",nameFrage:"Neuer Name",ordnerFrage:"Name des Ordners",wegFrage:"„%“ in den Papierkorb legen?",ersetzen:"„%“ gibt es schon. Ersetzen? Die alte Datei kommt in den Papierkorb.",wartet:"Wartet",fertig:"Fertig",noch:"noch",stopp:"Abbrechen",gestoppt:"Abgebrochen",nochmal:"Erneut",unterbrochen:"Unterbrochen, versuche es weiter …",
+f:{netz:"Der DS antwortet nicht. Ist die Übertragung dort noch offen?",voll:"Auf der Karte ist nicht genug Platz.",zugross:"Dateien dürfen höchstens 4 GB groß sein.",system:"Diese Datei gehört zum System und ist geschützt.",da:"Den Namen gibt es schon.",name:"Dieser Name geht nicht.",karte:"Die Karte ließ sich nicht beschreiben.",besetzt:"Gerade läuft eine andere Übertragung.",weg:"Das gibt es nicht mehr.",ordner:"Dort liegt ein Ordner mit diesem Namen."}},
+en:{code:"Enter the code shown on the top screen of the DS.",weiter:"Continue",codeFalsch:"That code is not right.",waehlen:"Choose files",ablegen:"or drop them here. They go into the open folder.",karte:"Memory card",neu:"New folder",leer:"This folder is empty.",laden:"Loading …",frei:"free",name:"Rename",loeschen:"Delete",nameFrage:"New name",ordnerFrage:"Folder name",wegFrage:"Move “%” to the trash?",ersetzen:"“%” already exists. Replace it? The old file goes to the trash.",wartet:"Waiting",fertig:"Done",noch:"left",stopp:"Cancel",gestoppt:"Cancelled",nochmal:"Retry",unterbrochen:"Interrupted, trying again …",
+f:{netz:"The DS is not responding. Is the transfer still open there?",voll:"There is not enough space on the card.",zugross:"Files can be at most 4 GB.",system:"This file belongs to the system and is protected.",da:"That name already exists.",name:"That name will not work.",karte:"Could not write to the card.",besetzt:"Another transfer is running.",weg:"That no longer exists.",ordner:"A folder with that name is there."}},
+fr:{code:"Saisissez le code affiché en haut de la DS.",weiter:"Continuer",codeFalsch:"Ce code est incorrect.",waehlen:"Choisir des fichiers",ablegen:"ou déposez-les ici. Ils vont dans le dossier ouvert.",karte:"Carte mémoire",neu:"Nouveau dossier",leer:"Ce dossier est vide.",laden:"Chargement …",frei:"libres",name:"Renommer",loeschen:"Supprimer",nameFrage:"Nouveau nom",ordnerFrage:"Nom du dossier",wegFrage:"Mettre « % » à la corbeille ?",ersetzen:"« % » existe déjà. Remplacer ? L'ancien fichier va à la corbeille.",wartet:"En attente",fertig:"Terminé",noch:"restant",stopp:"Annuler",gestoppt:"Annulé",nochmal:"Réessayer",unterbrochen:"Interrompu, nouvel essai …",
+f:{netz:"La DS ne répond pas. Le transfert y est-il encore ouvert ?",voll:"Pas assez de place sur la carte.",zugross:"4 Go maximum par fichier.",system:"Ce fichier système est protégé.",da:"Ce nom existe déjà.",name:"Ce nom ne convient pas.",karte:"Écriture impossible sur la carte.",besetzt:"Un autre transfert est en cours.",weg:"Cet élément n'existe plus.",ordner:"Un dossier porte déjà ce nom."}},
+es:{code:"Escribe el código de la pantalla superior de la DS.",weiter:"Continuar",codeFalsch:"Ese código no es correcto.",waehlen:"Elegir archivos",ablegen:"o suéltalos aquí. Van a la carpeta abierta.",karte:"Tarjeta de memoria",neu:"Carpeta nueva",leer:"Esta carpeta está vacía.",laden:"Cargando …",frei:"libres",name:"Renombrar",loeschen:"Eliminar",nameFrage:"Nombre nuevo",ordnerFrage:"Nombre de la carpeta",wegFrage:"¿Mover «%» a la papelera?",ersetzen:"«%» ya existe. ¿Reemplazar? El archivo anterior va a la papelera.",wartet:"En espera",fertig:"Listo",noch:"restante",stopp:"Cancelar",gestoppt:"Cancelado",nochmal:"Reintentar",unterbrochen:"Interrumpido, reintentando …",
+f:{netz:"La DS no responde. ¿Sigue abierta la transferencia?",voll:"No hay espacio suficiente en la tarjeta.",zugross:"Máximo 4 GB por archivo.",system:"Es un archivo del sistema y está protegido.",da:"Ese nombre ya existe.",name:"Ese nombre no vale.",karte:"No se pudo escribir en la tarjeta.",besetzt:"Hay otra transferencia en curso.",weg:"Eso ya no existe.",ordner:"Hay una carpeta con ese nombre."}},
+it:{code:"Inserisci il codice mostrato in alto sul DS.",weiter:"Continua",codeFalsch:"Il codice non è corretto.",waehlen:"Scegli i file",ablegen:"o trascinali qui. Vanno nella cartella aperta.",karte:"Scheda di memoria",neu:"Nuova cartella",leer:"Questa cartella è vuota.",laden:"Caricamento …",frei:"liberi",name:"Rinomina",loeschen:"Elimina",nameFrage:"Nuovo nome",ordnerFrage:"Nome della cartella",wegFrage:"Spostare «%» nel cestino?",ersetzen:"«%» esiste già. Sostituire? Il vecchio file va nel cestino.",wartet:"In attesa",fertig:"Fatto",noch:"rimanenti",stopp:"Annulla",gestoppt:"Annullato",nochmal:"Riprova",unterbrochen:"Interrotto, nuovo tentativo …",
+f:{netz:"Il DS non risponde. Il trasferimento è ancora aperto?",voll:"Non c'è abbastanza spazio sulla scheda.",zugross:"Massimo 4 GB per file.",system:"È un file di sistema protetto.",da:"Questo nome esiste già.",name:"Questo nome non va bene.",karte:"Impossibile scrivere sulla scheda.",besetzt:"È in corso un altro trasferimento.",weg:"Non esiste più.",ordner:"C'è una cartella con questo nome."}}};
+const $=i=>document.getElementById(i);
+const spr=(navigator.languages||["en"]).map(s=>s.slice(0,2)).find(s=>T[s])||"en",t=T[spr];
+document.documentElement.lang=spr;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+let code="",ort="/",jetzt=[];
+const enc=encodeURIComponent,unter=(o,n)=>(o==="/"?"":o)+"/"+n;
+const gross=n=>{const e=["B","KB","MB","GB"];let i=0;while(n>=1024&&i<3)n/=1024,i++;return n.toLocaleString(spr,{maximumFractionDigits:i>1?1:0})+" "+e[i]};
+const zeit=s=>s<60?Math.ceil(s)+" s":Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")+" min";
+const grund=g=>t.f[g]||t.f.netz;
+function el(art,o={},...k){const e=document.createElement(art);Object.assign(e,o);e.append(...k);return e}
+
+async function api(art,was,q={}){
+  const u="/api/"+was+"?"+Object.entries(q).map(([k,v])=>k+"="+enc(v)).join("&");
+  let r;
+  try{r=await fetch(u,{method:art,headers:{"X-Code":code}})}catch{throw"netz"}
+  let j={};
+  try{j=await r.json()}catch{if(r.ok)throw"netz"}
+  if(r.status===401){anmelden(true);throw"code"}
+  if(!r.ok)throw j.fehler||"netz";
+  return j}
+const meld=g=>{$("hinweis").textContent=g&&g!=="code"?grund(g):""};
+
+function anmelden(falsch){
+  $("seite").hidden=true;$("anmelden").hidden=false;
+  $("codefehler").textContent=falsch?t.codeFalsch:"";$("code").value="";$("code").focus()}
+$("anmelden").onsubmit=e=>{e.preventDefault();code=$("code").value.replace(/\D/g,"");if(code)beginne()};
+async function beginne(){
+  try{await platz()}catch(g){if(g!=="code"){$("anmelden").hidden=false;$("codefehler").textContent=grund(g)}return}
+  $("anmelden").hidden=true;$("seite").hidden=false;zeige("/")}
+async function platz(){const i=await api("GET","info");if(i.gesamt)$("frei").textContent=gross(i.frei)+" "+t.frei}
+
+async function zeige(o){
+  ort=o;meld();
+  const w=$("weg");w.replaceChildren();
+  let p="";
+  w.append(el("button",{textContent:t.karte,onclick:()=>zeige("/")}));
+  for(const s of o.split("/").filter(Boolean)){p+="/"+s;const z=p;w.append(el("span",{textContent:"›"}),el("button",{textContent:s,onclick:()=>zeige(z)}))}
+  w.append(el("button",{id:"neu",textContent:"+ "+t.neu,onclick:neuerOrdner}));
+  const l=$("liste");
+  l.replaceChildren(el("li",{id:"leer",textContent:t.laden}));
+  try{jetzt=(await api("GET","liste",{pfad:o})).eintraege}catch(g){if(ort===o){l.replaceChildren();meld(g)}return}
+  if(ort!==o)return;
+  l.replaceChildren(...jetzt.map(zeile));
+  if(!jetzt.length)l.append(el("li",{id:"leer",textContent:t.leer}))}
+function zeile(e){
+  const p=unter(ort,e.n),n=el("button",{className:"name"+(e.o?" ordner":"")},(e.o?"📁 ":"")+e.n);
+  if(!e.o)n.append(el("small",{textContent:gross(e.g)}));
+  n.onclick=()=>e.o?zeige(p):laden(p);
+  const li=el("li",{},n);
+  if(!e.s)li.append(
+    el("button",{className:"mehr",textContent:t.name,onclick:()=>umbenennen(e)}),
+    el("button",{className:"mehr loesch",textContent:t.loeschen,onclick:()=>loeschen(e)}));
+  return li}
+function laden(p){const a=el("a",{href:"/api/datei?pfad="+enc(p)+"&code="+code,download:""});document.body.append(a);a.click();a.remove()}
+async function tu(f){meld();try{await f();await zeige(ort);platz().catch(()=>{})}catch(g){meld(g)}}
+function neuerOrdner(){const n=prompt(t.ordnerFrage);if(n&&n.trim())tu(()=>api("POST","ordner",{pfad:unter(ort,n.trim())}))}
+function umbenennen(e){const n=prompt(t.nameFrage,e.n);if(n&&n.trim()&&n.trim()!==e.n)tu(()=>api("POST","name",{pfad:unter(ort,e.n),neu:unter(ort,n.trim())}))}
+function loeschen(e){if(confirm(t.wegFrage.replace("%",()=>e.n)))tu(()=>api("POST","weg",{pfad:unter(ort,e.n)}))}
+
+// Hochladen: immer eine Datei nach der anderen, bei Abbruch an derselben Stelle weiter
+const schlange=[];let arbeitet=false;
+function dazu(dateien){
+  for(const d of dateien){
+    const a={d,ziel:unter(ort,d.name),ordner:ort,ersetzen:false,aus:false,stand:0};
+    a.info=el("small",{textContent:t.wartet});a.balken=el("progress",{max:d.size||1,value:0});
+    a.knopf=el("button",{textContent:t.stopp,onclick:()=>knopf(a)});
+    a.li=el("li",{},el("div",{className:"z"},el("b",{textContent:d.name}),a.knopf),a.balken,a.info);
+    $("auftraege").append(a.li);schlange.push(a)}
+  arbeite()}
+function knopf(a){
+  if(a.ende){a.ende=a.aus=false;a.li.className="";a.info.textContent=t.wartet;a.knopf.textContent=t.stopp;schlange.push(a);arbeite();return}
+  a.aus=true;if(a.x)a.x.abort();else if(schlange.includes(a)){schlange.splice(schlange.indexOf(a),1);schluss(a,t.gestoppt,"f")}}
+function schluss(a,text,art){a.ende=true;a.li.className=art;a.info.textContent=text;if(art==="ok"){a.balken.hidden=true;a.knopf.remove()}else a.knopf.textContent=t.nochmal}
+const warte=ms=>new Promise(r=>setTimeout(r,ms));
+async function arbeite(){
+  if(arbeitet)return;arbeitet=true;
+  while(schlange.length){
+    const a=schlange.shift();
+    let versuche=0;
+    for(;;){
+      if(a.aus){schluss(a,t.gestoppt,"f");break}
+      try{
+        const q={pfad:a.ziel,groesse:a.d.size};if(a.ersetzen)q.ersetzen=1;
+        const ab=(await api("POST","beginn",q)).ab;
+        if(ab>a.stand)versuche=0;a.stand=ab; // es geht voran
+        await sende(a,ab);
+        schluss(a,t.fertig+" · "+gross(a.d.size),"ok");
+        if(ort===a.ordner)zeige(ort);platz().catch(()=>{});break
+      }catch(g){
+        if(a.aus)continue;
+        if(g==="da"&&!a.ersetzen&&confirm(t.ersetzen.replace("%",()=>a.d.name))){a.ersetzen=true;continue}
+        if((g==="netz"||g==="besetzt"||g==="stelle")&&versuche++<6){a.info.textContent=t.unterbrochen;await warte(1500*versuche);continue}
+        schluss(a,g==="code"?t.codeFalsch:grund(g),"f");break}}}
+  arbeitet=false}
+function sende(a,ab){return new Promise((ja,nein)=>{
+  const x=a.x=new XMLHttpRequest(),start=performance.now();
+  x.open("PUT","/api/datei?pfad="+enc(a.ziel)+"&ab="+ab+(a.ersetzen?"&ersetzen=1":""));
+  x.setRequestHeader("X-Code",code);x.setRequestHeader("Content-Type","application/octet-stream");
+  // Der Browser zaehlt schon mit, was nur in seinem Puffer liegt. Den wahren Stand kennt der DS.
+  let offen=false;
+  const uhr=setInterval(async()=>{
+    if(offen)return;offen=true;
+    try{
+      const f=(await api("GET","info")).fertig,s=(performance.now()-start)/1000,v=(f-ab)/s;
+      if(a.x!==x||f<ab)return;
+      a.balken.value=f;
+      a.info.textContent=gross(f)+" / "+gross(a.d.size)+(s>2&&v>0?" · "+gross(v)+"/s · "+zeit((a.d.size-f)/v)+" "+t.noch:"")
+    }catch{}finally{offen=false}},700);
+  x.onload=()=>{clearInterval(uhr);a.x=null;if(x.status===200)return ja();if(x.status===401)anmelden(true);let g="netz";try{g=JSON.parse(x.responseText).fehler}catch{}nein(g)};
+  x.onerror=x.onabort=()=>{clearInterval(uhr);a.x=null;nein("netz")};
+  x.send(ab?a.d.slice(ab):a.d)})}
+$("waehlen").onclick=()=>$("dateien").click();
+$("dateien").onchange=e=>{dazu([...e.target.files]);e.target.value=""};
+addEventListener("dragover",e=>{e.preventDefault();$("ablage").classList.add("ziel")});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)$("ablage").classList.remove("ziel")});
+addEventListener("drop",e=>{e.preventDefault();$("ablage").classList.remove("ziel");
+  if($("seite").hidden)return;
+  dazu([...e.dataTransfer.items].filter(i=>i.kind==="file"&&!(i.webkitGetAsEntry&&i.webkitGetAsEntry()?.isDirectory)).map(i=>i.getAsFile()).filter(Boolean))});
+addEventListener("beforeunload",e=>{if(arbeitet)e.preventDefault()});
+code=(location.hash.match(/\d{6}/)||[""])[0];
+history.replaceState(null,"","/");
+if(code)beginne();else anmelden(false);
+</script>
+</body>
+</html>
