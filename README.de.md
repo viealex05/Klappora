@@ -4,6 +4,8 @@
 
 ![Startseite, Spiele, Cheats, Dateien und das helle Design](bilder/uebersicht-de.png)
 
+<p align="center"><a href="video/klappora-de.mp4"><img src="video/vorschau-de.jpg" width="720" alt="Klappora-Video ansehen"></a><br><a href="video/klappora-de.mp4">▶ Video ansehen (32 Sekunden, mit Ton)</a></p>
+
 Klappora ersetzt die alte Oberfläche der SuperCard DSONE**i** (und DSONE SDHC) durch ein schnelles, aufgeräumtes System für beide Bildschirme. Du bedienst es mit Tasten oder Stift. Das Original-System bleibt auf der Karte und ist jederzeit einen Knopfdruck entfernt.
 
 ## Was es kann
